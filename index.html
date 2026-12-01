@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohamed Elmengah — AI &amp; Machine Learning Engineer</title>
+  <meta name="description" content="Portfolio of Mohamed Elmengah — AI / Machine Learning Engineer, AWS ML Trainee (DEPI), Microsoft Fabric Certified, and creator of Dawem & Multi-Agent AI systems." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Intro Spotlight Overlay -->
+  <div id="intro-overlay" class="intro-overlay" aria-hidden="true">
+    <div class="intro-beam"></div>
+    <div class="intro-content">
+      <div class="intro-tag font-mono">INITIALIZING NEURAL_PORTFOLIO.V2</div>
+      <h2 class="intro-name">MOHAMED ELMENGAH</h2>
+      <p class="intro-role">AI / ML Engineer &middot; Data &amp; Cloud Computing</p>
+      <button id="skip-intro" class="skip-btn" type="button" data-i18n="skip">Skip Intro &rarr;</button>
+    </div>
+  </div>
+
+  <!-- Ambient Neural Canvas -->
+  <canvas id="neural-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="brand" aria-label="Mohamed Elmengah Home">
+        <span class="brand-dot"></span>
+        <span class="brand-text">nous<span class="brand-accent">.ai</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#hero" class="nav-link active" data-section="hero"><span class="nav-num">01</span> <span data-i18n="nav_home">Home</span></a>
+        <a href="#work" class="nav-link" data-section="work"><span class="nav-num">02</span> <span data-i18n="nav_work">Projects</span></a>
+        <a href="#lab" class="nav-link" data-section="lab"><span class="nav-num">03</span> <span data-i18n="nav_lab">AI Lab</span></a>
+        <a href="#experience" class="nav-link" data-section="experience"><span class="nav-num">04</span> <span data-i18n="nav_exp">Experience</span></a>
+        <a href="#skills" class="nav-link" data-section="skills"><span class="nav-num">05</span> <span data-i18n="nav_skills">Skills &amp; Certs</span></a>
+        <a href="#contact" class="nav-link" data-section="contact"><span class="nav-num">06</span> <span data-i18n="nav_contact">Contact</span></a>
+      </nav>
+
+      <div class="nav-controls">
+        <button id="lang-toggle" class="control-pill font-mono" type="button" aria-label="Toggle Language">AR</button>
+        <button id="theme-toggle" class="control-pill icon-pill" type="button" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button id="menu-toggle" class="control-pill menu-btn" type="button" aria-label="Open Menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress-track">
+      <div class="scroll-progress-bar" id="scroll-progress"></div>
+    </div>
+  </header>
+
+  <!-- Vertical Section Rail (TOM.DEV inspired) -->
+  <aside class="section-rail" aria-hidden="true">
+    <div class="rail-index font-mono" id="rail-index">01 / 06</div>
+    <div class="rail-line">
+      <div class="rail-fill" id="rail-fill"></div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- 01. HERO SECTION -->
+    <section id="hero" class="section hero-section" data-index="01 / 06">
+      <div class="spotlight-cone" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-badge">
+            <span class="pulse-dot"></span>
+            <span data-i18n="hero_badge">AWS ML Trainee @ DEPI &middot; Open to AI / ML / Data Roles</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="title-line" data-i18n="hero_title_1">I engineer AI systems</span>
+            <span class="title-line accent-text" data-i18n="hero_title_2">that reason, retrieve &amp; scale.</span>
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="hero_subtitle">
+            I'm <strong>Mohamed Elmengah</strong> — a Computer Science student &amp; AI/ML Engineer focused on RAG architectures, multi-agent LLM pipelines, cloud ML on AWS, and data analytics with Microsoft Fabric.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-primary">
+              <span data-i18n="hero_cta_work">Explore My Work</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+            </a>
+            <a href="#lab" class="btn btn-secondary">
+              <span data-i18n="hero_cta_lab">Interactive AI Lab</span>
+            </a>
+            <a href="https://www.linkedin.com/in/mohamedelmengah" target="_blank" rel="noopener noreferrer" class="btn btn-ghost font-mono">
+              LinkedIn &#8599;
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-card">
+              <span class="metric-value font-mono">2+</span>
+              <span class="metric-label" data-i18n="metric_prod">Production AI Systems</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-value font-mono">8</span>
+              <span class="metric-label" data-i18n="metric_certs">Industry Certifications</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-value font-mono">150h+</span>
+              <span class="metric-label" data-i18n="metric_training">ITI &amp; IctHub Training</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Terminal / Neural Persona Card -->
+        <div class="hero-visual">
+          <div class="terminal-window">
+            <div class="terminal-header">
+              <div class="window-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="terminal-title font-mono">elmengah_profile.py</span>
+              <span class="terminal-status font-mono">ONLINE</span>
+            </div>
+            <div class="terminal-body font-mono">
+              <div class="code-line"><span class="kw">class</span> <span class="cls">MohamedElmengah</span>:</div>
+              <div class="code-line indent-1"><span class="prop">location</span> = <span class="str">"Tanta, Egypt (Flexible)"</span></div>
+              <div class="code-line indent-1"><span class="prop">education</span> = <span class="str">"B.Sc. CS @ El Shorouk (2027)"</span></div>
+              <div class="code-line indent-1"><span class="prop">focus</span> = [</div>
+              <div class="code-line indent-2"><span class="str">"Machine Learning &amp; Deep Learning"</span>,</div>
+              <div class="code-line indent-2"><span class="str">"RAG &amp; Multi-Agent Systems"</span>,</div>
+              <div class="code-line indent-2"><span class="str">"AWS Cloud &amp; Microsoft Fabric"</span></div>
+              <div class="code-line indent-1">]</div>
+              <div class="code-line indent-1"><span class="prop">current_track</span> = <span class="str">"DEPI AWS ML Engineer"</span></div>
+              <div class="code-line">&nbsp;</div>
+              <div class="code-line typing-line">
+                <span class="prompt">&gt;&gt;&gt;</span> <span id="typed-command"></span><span class="cursor">|</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. FEATURED PROJECTS SECTION -->
+    <section id="work" class="section" data-index="02 / 06">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker font-mono">02 // SELECTED ENGINEERING WORK</span>
+          <h2 class="section-title" data-i18n="work_title">Systems Built From Scratch</h2>
+          <p class="section-desc" data-i18n="work_desc">
+            Real-world AI applications combining retrieval-augmented generation, multi-LLM consensus, and cross-platform delivery.
+          </p>
+        </div>
+
+        <div class="projects-list">
+          <!-- Project 01: Dawem -->
+          <article class="project-row reveal">
+            <div class="project-info">
+              <div class="project-index font-mono">01 / FEATURED PLATFORM</div>
+              <h3 class="project-name">Dawem — AI Study Roadmap &amp; RAG Assistant</h3>
+              <p class="project-summary" data-i18n="proj1_desc">
+                An AI-powered study planner and RAG knowledge assistant that turns any PDF, lecture notes, or learning goal into a structured daily roadmap with paired topics, active-recall quizzes, XP, and streaks. Built with automatic multi-provider LLM failover (Gemini &rarr; Groq &rarr; OpenRouter).
+              </p>
+              <div class="project-meta">
+                <div class="meta-block">
+                  <span class="meta-label font-mono" data-i18n="meta_arch">ARCHITECTURE</span>
+                  <span class="meta-val">Flutter PWA/APK &rarr; FastAPI &rarr; ChromaDB / Embeddings</span>
+                </div>
+                <div class="meta-block">
+                  <span class="meta-label font-mono" data-i18n="meta_stack">TECH STACK</span>
+                  <div class="tech-pills">
+                    <span>Python</span><span>FastAPI</span><span>Flutter</span><span>RAG</span><span>Gemini / Groq</span><span>Vercel</span>
+                  </div>
+                </div>
+              </div>
+              <div class="project-links">
+                <a href="https://dawem-app.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                  <span data-i18n="btn_live">Live App &#8599;</span>
+                </a>
+                <a href="https://github.com/MohamedElmengah/dawem-app" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                  <span>GitHub Repo &#8599;</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="project-showcase">
+              <div class="browser-frame">
+                <div class="browser-bar">
+                  <div class="window-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+                  <div class="browser-url font-mono">https://dawem-app.vercel.app</div>
+                </div>
+                <div class="browser-viewport dawem-preview">
+                  <div class="mock-app-header">
+                    <span class="mock-logo">DAWEM.AI</span>
+                    <span class="mock-pill">🔥 14 Day Streak &middot; 1,240 XP</span>
+                  </div>
+                  <div class="mock-rag-flow">
+                    <div class="rag-node"><span>📄 PDF / Notes</span><small>Chunker + Embeddings</small></div>
+                    <div class="rag-arrow">&rarr;</div>
+                    <div class="rag-node active"><span>🧠 RAG Engine</span><small>Gemini &rarr; Groq Failover</small></div>
+                    <div class="rag-arrow">&rarr;</div>
+                    <div class="rag-node"><span>🎯 Daily Plan</span><small>Topic + Active Quiz</small></div>
+                  </div>
+                  <div class="mock-stats-bar">
+                    <span>Bilingual EN / AR</span>
+                    <span>Android APK + Web PWA</span>
+                    <span>Per-User Vector Isolation</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 02: Quiz Solver Extension -->
+          <article class="project-row reverse reveal">
+            <div class="project-info">
+              <div class="project-index font-mono">02 / MULTI-AGENT EXTENSION</div>
+              <h3 class="project-name">Quiz Solver — 3-Agent Hybrid Consensus Extension</h3>
+              <p class="project-summary" data-i18n="proj2_desc">
+                A Manifest V3 Chrome Extension engineered with a 3-Agent Hybrid Consensus Pipeline (Gemini + dual Groq LLMs) to analyze and solve online MCQs with high reliability and strict per-tab state isolation.
+              </p>
+              <div class="project-meta">
+                <div class="meta-block">
+                  <span class="meta-label font-mono" data-i18n="meta_arch">ARCHITECTURE</span>
+                  <span class="meta-val">Manifest V3 Content Script &rarr; 3-Agent Voting Pipeline</span>
+                </div>
+                <div class="meta-block">
+                  <span class="meta-label font-mono" data-i18n="meta_stack">TECH STACK</span>
+                  <div class="tech-pills">
+                    <span>JavaScript</span><span>Chrome MV3</span><span>Multi-Agent</span><span>Gemini API</span><span>Groq API</span>
+                  </div>
+                </div>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/MohamedElmengah/quiz-solver-extension" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                  <span>GitHub Repo &#8599;</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="project-showcase">
+              <div class="browser-frame">
+                <div class="browser-bar">
+                  <div class="window-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+                  <div class="browser-url font-mono">chrome-extension://quiz-solver-mv3</div>
+                </div>
+                <div class="browser-viewport quiz-preview">
+                  <div class="agent-grid">
+                    <div class="agent-card">
+                      <span class="agent-badge font-mono">AGENT 01</span>
+                      <strong>Gemini LLM</strong>
+                      <small>Reasoning &amp; Context</small>
+                    </div>
+                    <div class="agent-card">
+                      <span class="agent-badge font-mono">AGENT 02</span>
+                      <strong>Groq LLM #1</strong>
+                      <small>Fast Verification</small>
+                    </div>
+                    <div class="agent-card">
+                      <span class="agent-badge font-mono">AGENT 03</span>
+                      <strong>Groq LLM #2</strong>
+                      <small>Cross-Check</small>
+                    </div>
+                  </div>
+                  <div class="consensus-banner font-mono">
+                    &#10003; HYBRID CONSENSUS REACHED &middot; PER-TAB ISOLATED
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. INTERACTIVE AI ARCHITECTURE LAB (Bishoy Adly inspired) -->
+    <section id="lab" class="section lab-section" data-index="03 / 06">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker font-mono">03 // INTERACTIVE SYSTEM PLAYGROUND</span>
+          <h2 class="section-title" data-i18n="lab_title">Inside My AI Pipelines</h2>
+          <p class="section-desc" data-i18n="lab_desc">
+            Click through the 5 engineering stages behind my RAG &amp; Multi-Agent architectures.
+          </p>
+        </div>
+
+        <div class="lab-wrapper reveal">
+          <div class="lab-tabs" role="tablist" aria-label="AI Pipeline Stages">
+            <button class="lab-tab active" data-step="0" role="tab" aria-selected="true">
+              <span class="tab-num font-mono">01</span>
+              <span data-i18n="lab_s1">Ingest</span>
+            </button>
+            <button class="lab-tab" data-step="1" role="tab" aria-selected="false">
+              <span class="tab-num font-mono">02</span>
+              <span data-i18n="lab_s2">Embed &amp; Index</span>
+            </button>
+            <button class="lab-tab" data-step="2" role="tab" aria-selected="false">
+              <span class="tab-num font-mono">03</span>
+              <span data-i18n="lab_s3">Retrieve</span>
+            </button>
+            <button class="lab-tab" data-step="3" role="tab" aria-selected="false">
+              <span class="tab-num font-mono">04</span>
+              <span data-i18n="lab_s4">Multi-Agent</span>
+            </button>
+            <button class="lab-tab" data-step="4" role="tab" aria-selected="false">
+              <span class="tab-num font-mono">05</span>
+              <span data-i18n="lab_s5">Deliver</span>
+            </button>
+          </div>
+
+          <div class="lab-stage" id="lab-stage">
+            <div class="lab-stage-left">
+              <span class="lab-badge font-mono" id="lab-badge">STAGE 01 // INGESTION</span>
+              <h3 class="lab-heading" id="lab-heading">Document Parsing &amp; Semantic Chunking</h3>
+              <p class="lab-text" id="lab-text">
+                Raw PDFs, lecture notes, and unstructured text are parsed, cleaned, and split into overlapping semantic chunks with page metadata preserved for strict source citations.
+              </p>
+              <div class="lab-tags font-mono" id="lab-tags">
+                <span>PyPDF</span><span>Recursive Chunker</span><span>Metadata Tagging</span>
+              </div>
+            </div>
+            <div class="lab-stage-right">
+              <pre class="lab-code font-mono" id="lab-code"><code># 01. Document Ingestion
+chunks = semantic_chunker.split(
+    document=pdf_stream,
+    chunk_size=512,
+    overlap=64,
+    preserve_pages=True
+)</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. EXPERIENCE & EDUCATION TIMELINE -->
+    <section id="experience" class="section" data-index="04 / 06">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker font-mono">04 // EXPERIENCE &amp; EDUCATION</span>
+          <h2 class="section-title" data-i18n="exp_title">Engineering Journey</h2>
+        </div>
+
+        <div class="timeline reveal">
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-date font-mono">Aug 2026 – Sep 2026</div>
+            <div class="timeline-card">
+              <h3>Machine Learning Intern</h3>
+              <div class="timeline-org">Information Technology Institute (ITI) &middot; Smart Village, Giza</div>
+              <ul>
+                <li data-i18n="exp_iti_1">Completed an intensive 90-hour training program covering Machine Learning, Deep Learning, and AI Math.</li>
+                <li data-i18n="exp_iti_2">Applied ML techniques through hands-on projects and earned official ITI certification.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-marker active"></div>
+            <div class="timeline-date font-mono">Jul 2026 – Present</div>
+            <div class="timeline-card">
+              <h3>AWS Machine Learning Engineer Trainee</h3>
+              <div class="timeline-org">Digital Egypt Pioneers Initiative (DEPI) &middot; Cairo, Egypt</div>
+              <ul>
+                <li data-i18n="exp_depi_1">Training in machine learning engineering fundamentals, AWS cloud services, and practical AI solution development.</li>
+                <li data-i18n="exp_depi_2">Building hands-on ML workflows in an AWS-focused engineering track.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-date font-mono">Jul 2025</div>
+            <div class="timeline-card">
+              <h3>Mobile Application Development Intern (Flutter)</h3>
+              <div class="timeline-org">IctHub Egypt &middot; Cairo, Egypt</div>
+              <ul>
+                <li data-i18n="exp_ict_1">Completed a 60-hour practical Flutter and Dart training program.</li>
+                <li data-i18n="exp_ict_2">Built responsive UI screens and interactive mobile application exercises.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-date font-mono">2024 – 2025</div>
+            <div class="timeline-card">
+              <h3>AI Data Annotator</h3>
+              <div class="timeline-org">Outlier &middot; Remote</div>
+              <ul>
+                <li data-i18n="exp_out_1">Contributed to AI data annotation and quality evaluation workflows supporting training data for AI/ML systems.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-date font-mono">Sep 2023 – Jun 2027 (Expected)</div>
+            <div class="timeline-card">
+              <h3>B.Sc. in Computer Science</h3>
+              <div class="timeline-org">El Shorouk Academy &middot; Cairo, Egypt</div>
+              <ul>
+                <li data-i18n="exp_edu_1">Core focus on algorithms, data structures, software engineering, data analysis, and artificial intelligence.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. SKILLS & CERTIFICATIONS -->
+    <section id="skills" class="section" data-index="05 / 06">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker font-mono">05 // TECHNICAL ARSENAL &amp; CREDENTIALS</span>
+          <h2 class="section-title" data-i18n="skills_title">Skills &amp; Certifications</h2>
+        </div>
+
+        <div class="skills-grid reveal">
+          <div class="skill-box">
+            <div class="skill-box-head font-mono">01 // AI &amp; MACHINE LEARNING</div>
+            <div class="skill-tags">
+              <span>Machine Learning</span><span>Deep Learning</span><span>TensorFlow</span>
+              <span>RAG Architectures</span><span>Multi-Agent Systems</span><span>Prompt Engineering</span>
+              <span>Exploratory Data Analysis (EDA)</span>
+            </div>
+          </div>
+          <div class="skill-box">
+            <div class="skill-box-head font-mono">02 // CLOUD &amp; DATA ENGINEERING</div>
+            <div class="skill-tags">
+              <span>AWS</span><span>Microsoft Fabric</span><span>SQL</span>
+              <span>ChromaDB</span><span>Vector Embeddings</span><span>Vercel Serverless</span>
+            </div>
+          </div>
+          <div class="skill-box">
+            <div class="skill-box-head font-mono">03 // PROGRAMMING &amp; FRAMEWORKS</div>
+            <div class="skill-tags">
+              <span>Python</span><span>FastAPI</span><span>Dart</span><span>Flutter</span>
+              <span>C / C++</span><span>C#</span><span>JavaScript</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="certs-toolbar reveal">
+          <button class="filter-btn active" data-filter="all" data-i18n="filter_all">All (8)</button>
+          <button class="filter-btn" data-filter="cloud" data-i18n="filter_cloud">Cloud &amp; Data</button>
+          <button class="filter-btn" data-filter="ai" data-i18n="filter_ai">AI &amp; ML</button>
+          <button class="filter-btn" data-filter="code" data-i18n="filter_code">Programming</button>
+        </div>
+
+        <div class="certs-grid reveal" id="certs-grid">
+          <div class="cert-card" data-cat="cloud">
+            <span class="cert-issuer font-mono">MICROSOFT</span>
+            <h4>Microsoft Certified: Fabric Analytics Engineer Associate</h4>
+            <span class="cert-status verified">Verified Credential</span>
+          </div>
+          <div class="cert-card" data-cat="cloud">
+            <span class="cert-issuer font-mono">DEPI &middot; AWS</span>
+            <h4>AWS Machine Learning Engineer</h4>
+            <span class="cert-status progress">In Progress</span>
+          </div>
+          <div class="cert-card" data-cat="ai">
+            <span class="cert-issuer font-mono">SPRINTS</span>
+            <h4>Agentic AI</h4>
+            <span class="cert-status verified">Completed</span>
+          </div>
+          <div class="cert-card" data-cat="ai">
+            <span class="cert-issuer font-mono">ITI</span>
+            <h4>Introduction to Machine Learning &amp; Artificial Intelligence</h4>
+            <span class="cert-status verified">Certified (90h)</span>
+          </div>
+          <div class="cert-card" data-cat="ai">
+            <span class="cert-issuer font-mono">COURSERA</span>
+            <h4>Exploratory Data Analysis for Machine Learning</h4>
+            <span class="cert-status verified">Certified</span>
+          </div>
+          <div class="cert-card" data-cat="cloud">
+            <span class="cert-issuer font-mono">COURSERA</span>
+            <h4>Introduction to Data Analytics</h4>
+            <span class="cert-status verified">Certified</span>
+          </div>
+          <div class="cert-card" data-cat="ai">
+            <span class="cert-issuer font-mono">UDEMY</span>
+            <h4>Introduction to AI Engineering</h4>
+            <span class="cert-status verified">Certified</span>
+          </div>
+          <div class="cert-card" data-cat="code">
+            <span class="cert-issuer font-mono">FREECODECAMP</span>
+            <h4>Python</h4>
+            <span class="cert-status verified">Certified</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. CONTACT & FOOTER -->
+    <section id="contact" class="section contact-section" data-index="06 / 06">
+      <div class="container">
+        <div class="contact-card reveal">
+          <span class="section-kicker font-mono">06 // LET'S BUILD TOGETHER</span>
+          <h2 class="contact-title" data-i18n="contact_title">Ready for AI, ML &amp; Data Engineering Roles</h2>
+          <p class="contact-desc" data-i18n="contact_desc">
+            Based in Tanta, Egypt (flexible to relocate to Cairo or remote). Reach out for internships, entry-level AI/ML/Data Engineer roles, or collaborative AI builds.
+          </p>
+
+          <div class="contact-links">
+            <a href="mailto:mohammedelmengah@gmail.com" class="contact-item">
+              <span class="contact-label font-mono">EMAIL</span>
+              <span class="contact-val">mohammedelmengah@gmail.com</span>
+            </a>
+            <a href="https://www.linkedin.com/in/mohamedelmengah" target="_blank" rel="noopener noreferrer" class="contact-item">
+              <span class="contact-label font-mono">LINKEDIN</span>
+              <span class="contact-val">in/mohamedelmengah &#8599;</span>
+            </a>
+            <a href="https://github.com/MohamedElmengah" target="_blank" rel="noopener noreferrer" class="contact-item">
+              <span class="contact-label font-mono">GITHUB</span>
+              <span class="contact-val">@MohamedElmengah &#8599;</span>
+            </a>
+            <a href="https://dawem-app.vercel.app" target="_blank" rel="noopener noreferrer" class="contact-item">
+              <span class="contact-label font-mono">FEATURED APP</span>
+              <span class="contact-val">dawem-app.vercel.app &#8599;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner font-mono">
+      <span>&copy; 2026 Mohamed Elmengah. Engineered with precision.</span>
+      <span>Tanta &middot; Cairo, Egypt</span>
+    </div>
+  </footer>
+
+  <!-- Floating AI Guide Widget (Bishoy Adly inspired) -->
+  <div class="ai-guide" id="ai-guide">
+    <div class="ai-guide-panel" id="ai-guide-panel" hidden>
+      <div class="ai-guide-header">
+        <span class="font-mono">nous.ai // ASSISTANT</span>
+        <button id="ai-guide-close" type="button" aria-label="Close Assistant">&times;</button>
+      </div>
+      <div class="ai-guide-messages" id="ai-guide-messages">
+        <div class="guide-msg bot" data-i18n="guide_welcome">
+          Hi! I'm Mohamed's interactive portfolio guide. Ask about his RAG projects, AWS/Fabric certs, or availability!
+        </div>
+      </div>
+      <div class="ai-guide-chips">
+        <button type="button" class="chip-btn" data-q="dawem">About Dawem RAG</button>
+        <button type="button" class="chip-btn" data-q="certs">Certifications</button>
+        <button type="button" class="chip-btn" data-q="hire">Availability</button>
+      </div>
+    </div>
+    <button class="ai-guide-fab" id="ai-guide-fab" type="button" aria-label="Open AI Portfolio Guide">
+      <span class="fab-pulse"></span>
+      <span class="font-mono">AI GUIDE</span>
+    </button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
