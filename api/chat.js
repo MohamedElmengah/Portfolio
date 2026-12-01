@@ -27,7 +27,12 @@ async function callGemini(message, history, apiKey) {
     { role: 'user', parts: [{ text: message }] },
   ];
 
-  const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+  const models = [
+    'gemini-flash-lite-latest',
+    'gemini-3.8-flash',
+    'gemini-flash-latest',
+    'gemma-4-31b-it',
+  ];
   let lastError = 'Gemini request failed';
 
   for (const model of models) {
