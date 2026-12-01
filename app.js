@@ -386,37 +386,66 @@ async def generate_plan(req: PlanRequest):
     if (guidePanel) guidePanel.hidden = true;
   });
 
-  function localFallbackReply(text) {
+  function getInstantReply(text) {
     const q = text.toLowerCase();
     const ar = currentLang === 'ar' || /[\u0600-\u06FF]/.test(text);
-    if (q.includes('dawem') || q.includes('داوم') || q.includes('rag')) {
+
+    // 1. Contact / Order / Hire / LinkedIn / Email (zero API call)
+    if (
+      /(اوردر|أوردر|order|طلب|تواصل|اتواصل|اكلم|أكلم|تليفون|رقم|ايميل|إيميل|email|mail|contact|reach|teach|talk|linkedin|لينكد|github|جيت هب|hire|freelance|فريلانس|خدمة|شغل|وظيف)/.test(
+        q
+      )
+    ) {
       return ar
-        ? 'منصة Dawem هي أبرز مشاريع محمد، مبنية بـ Flutter و FastAPI وتعتمد على الـ RAG لتحويل ملفات الـ PDF والمحاضرات إلى خطط مذاكرة يومية واختبارات، مع تبديل تلقائي بين Gemini و Groq و OpenRouter. متاحة على dawem-app.vercel.app.'
-        : 'Dawem is Mohamed’s flagship RAG study platform built with Flutter & FastAPI, turning PDFs/notes into daily roadmaps and quizzes with Gemini → Groq → OpenRouter failover. Live at dawem-app.vercel.app.';
+        ? 'لطلب مشروع أو التواصل مع محمد: البريد mohammedelmengah@gmail.com أو لينكد إن linkedin.com/in/mohamedelmengah.'
+        : 'To reach Mohamed or request a project: mohammedelmengah@gmail.com or linkedin.com/in/mohamedelmengah.';
     }
-    if (q.includes('quiz') || q.includes('extension') || q.includes('agent') || q.includes('اضافة') || q.includes('إضافة')) {
+
+    // 2. Dawem project
+    if (/(dawem|داوم)/.test(q)) {
       return ar
-        ? 'إضافة Quiz Solver هي Chrome Extension (Manifest V3) تعتمد على 3 وكلاء ذكاء اصطناعي (Gemini + نموذجي Groq) للتصويت والتوافق وحل أسئلة الـ MCQ بدقة عالية وعزل لكل تبويب.'
-        : 'Quiz Solver is a Manifest V3 Chrome Extension using a 3-Agent Hybrid Consensus Pipeline (Gemini + dual Groq LLMs) with per-tab state isolation.';
+        ? 'Dawem منصة مذاكرة ذكية بالـ RAG مبنية بـ Flutter و FastAPI مع تبديل تلقائي بين Gemini و Groq. الرابط: dawem-app.vercel.app.'
+        : 'Dawem is an AI RAG study planner built with Flutter & FastAPI with Gemini/Groq failover. Live: dawem-app.vercel.app.';
     }
-    if (q.includes('cert') || q.includes('fabric') || q.includes('aws') || q.includes('depi') || q.includes('iti') || q.includes('شهاد') || q.includes('خبر')) {
+
+    // 3. Quiz Solver Extension
+    if (/(quiz|extension|كويز|اضافة|إضافة)/.test(q)) {
       return ar
-        ? 'محمد حاصل على 8 شهادات منها Microsoft Certified: Fabric Analytics Engineer Associate، وشهادة ITI في تعلم الآلة (90 ساعة)، وAgentic AI من Sprints، ويتدرب حالياً في مسار AWS ML Engineer بـ DEPI.'
-        : 'Mohamed holds 8 credentials including Microsoft Certified: Fabric Analytics Engineer Associate, ITI ML (90h), Agentic AI (Sprints), and is currently an AWS ML Engineer Trainee at DEPI.';
+        ? 'Quiz Solver إضافة كروم (Manifest V3) بتستخدم 3 وكلاء ذكاء اصطناعي (Gemini + نموذجي Groq) لحل أسئلة الـ MCQ بدقة.'
+        : 'Quiz Solver is a Manifest V3 Chrome Extension using a 3-Agent Consensus Pipeline (Gemini + dual Groq LLMs) for MCQs.';
     }
-    if (q.includes('skill') || q.includes('python') || q.includes('tech') || q.includes('مهار') || q.includes('لغ')) {
+
+    // 4. Certifications & Training
+    if (/(cert|شهاد|fabric|aws|depi|iti|سيرت|كورسات|تدريب)/.test(q)) {
       return ar
-        ? 'مهارات محمد تشمل Python و FastAPI و TensorFlow و RAG و Multi-Agent Systems و AWS و Microsoft Fabric و SQL و Flutter/Dart و C/C++/C#.'
-        : 'Mohamed’s stack includes Python, FastAPI, TensorFlow, RAG, Multi-Agent Systems, AWS, Microsoft Fabric, SQL, Flutter/Dart, and C/C++/C#.';
+        ? 'محمد حاصل على 8 شهادات منها Microsoft Fabric Analytics Engineer Associate و ITI ML (90 ساعة) و Agentic AI، وحالياً متدرب AWS ML في DEPI.'
+        : 'Mohamed holds 8 credentials including Microsoft Fabric Analytics Engineer Associate, ITI ML (90h), Agentic AI, and is a DEPI AWS ML Trainee.';
     }
-    if (q.includes('hire') || q.includes('avail') || q.includes('contact') || q.includes('email') || q.includes('تواصل') || q.includes('تفرغ') || q.includes('شغل')) {
+
+    // 5. Skills & Tech Stack
+    if (/(skill|مهار|stack|تقني|لغ|python|flutter|fastapi|tensorflow)/.test(q)) {
       return ar
-        ? 'محمد مقيم في طنطا (مرن للانتقال للقاهرة أو العمل عن بُعد) ومتاح لفرص AI / ML / Data Engineer. للتواصل: mohammedelmengah@gmail.com أو LinkedIn: in/mohamedelmengah.'
-        : 'Mohamed is based in Tanta, Egypt (flexible to relocate to Cairo or remote) and open to AI/ML/Data Engineer roles. Reach him at mohammedelmengah@gmail.com or linkedin.com/in/mohamedelmengah.';
+        ? 'مهاراته الأساسية: Python، FastAPI، TensorFlow، أنظمة RAG و Multi-Agent، AWS، Microsoft Fabric، SQL، و Flutter.'
+        : 'Core stack: Python, FastAPI, TensorFlow, RAG & Multi-Agent systems, AWS, Microsoft Fabric, SQL, and Flutter.';
     }
-    return ar
-      ? 'محمد المنجاح طالب علوم حاسب ومهندس AI & ML متخصص في الـ RAG والـ Multi-Agent و AWS و Microsoft Fabric. اسألني عن Dawem أو Quiz Solver أو الشهادات أو طرق التواصل!'
-      : 'Mohamed Elmengah is a CS student & AI/ML Engineer focused on RAG, Multi-Agent systems, AWS ML (DEPI), and Microsoft Fabric. Ask me about Dawem, Quiz Solver, certifications, or contact info!';
+
+    // 6. Education / Location / Availability
+    if (/(edu|جامع|كلية|شروق|تخرج|location|مكان|طنطا|قاهرة|avail|متاح|تفرغ)/.test(q)) {
+      return ar
+        ? 'طالب علوم حاسب بأكاديمية الشروق (تخرج 2027)، مقيم في طنطا ومرن للانتقال للقاهرة أو العمل عن بُعد.'
+        : 'CS student at El Shorouk Academy (graduating 2027), based in Tanta and flexible to relocate to Cairo or work remotely.';
+    }
+
+    return null;
+  }
+
+  function localFallbackReply(text) {
+    return (
+      getInstantReply(text) ||
+      (currentLang === 'ar' || /[\u0600-\u06FF]/.test(text)
+        ? 'محمد المنجاح مهندس AI & ML متخصص في أنظمة RAG و AWS و Microsoft Fabric. تقدر تسألني عن مشاريعه أو شهاداته أو طرق التواصل.'
+        : 'Mohamed Elmengah is an AI/ML Engineer focused on RAG, AWS, and Microsoft Fabric. Ask about his projects, certifications, or contact info.')
+    );
   }
 
   async function askAssistant(userText) {
@@ -424,6 +453,17 @@ async def generate_plan(req: PlanRequest):
     const u = document.createElement('div');
     u.className = 'guide-msg user';
     u.textContent = userText;
+
+    const instant = getInstantReply(userText);
+    if (instant) {
+      const botMsg = document.createElement('div');
+      botMsg.className = 'guide-msg bot';
+      botMsg.textContent = instant;
+      guideMessages.append(u, botMsg);
+      chatHistory.push({ role: 'user', content: userText }, { role: 'assistant', content: instant });
+      guideMessages.scrollTop = guideMessages.scrollHeight;
+      return;
+    }
 
     const botMsg = document.createElement('div');
     botMsg.className = 'guide-msg bot';

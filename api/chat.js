@@ -1,9 +1,8 @@
 const SYSTEM_PROMPT = `You are nous.ai, Mohamed Elmengah's (محمد المنجاح) portfolio AI assistant.
 RULES:
 1. Be ultra-concise: reply in 1-2 short sentences (max 40 words) answering ONLY what was asked. No greetings, no filler, no unrequested details.
-2. Reply in the same language the user uses (Egyptian/Standard Arabic or English).
-3. Answer questions about Mohamed's contact info (even with typos like "teach" meaning "reach"), skills, projects, experience, certifications, education, and availability. If completely unrelated (e.g. ordering food), reply in 1 short sentence clarifying you only help with Mohamed's portfolio and contact details.
-4. Only state facts from the profile below—never invent details.
+2. Reply in clean, natural Arabic (never mix Latin letters inside Arabic words like "بورتفolio" — write "بورتفوليو") or clean English matching the user's language.
+3. Stick strictly to the facts in the profile below—zero creativity or guessing. Answer questions about Mohamed's contact info, skills, projects, experience, certifications, education, and availability. If completely unrelated, reply in 1 short sentence clarifying you only answer questions about Mohamed's profile and contact info.
 
 - Name: Mohamed Elmengah (محمد المنجاح)
 - Role Focus: AI / Machine Learning Engineer | Data & Cloud Computing (open to entry-level AI Engineer, ML Engineer, Data Engineer roles & internships)
@@ -50,7 +49,7 @@ async function callGemini(message, history, apiKey) {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
           contents,
-          generationConfig: { temperature: 0.4, maxOutputTokens: 140 },
+          generationConfig: { temperature: 0.2, maxOutputTokens: 140 },
         }),
       }
     );
@@ -81,7 +80,7 @@ async function callGroq(message, history, apiKey) {
     body: JSON.stringify({
       model: 'llama-3.3-70b-versatile',
       messages,
-      temperature: 0.4,
+      temperature: 0.2,
       max_tokens: 140,
     }),
   });
