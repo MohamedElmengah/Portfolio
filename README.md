@@ -1,6 +1,6 @@
 # nous.ai — Mohamed Elmengah Portfolio
 
-Personal portfolio for **Mohamed Elmengah** — AI / Machine Learning Engineer, AWS ML Trainee (DEPI), Microsoft Certified Fabric Analytics Engineer Associate, and creator of **Dawem** & **Quiz Solver**.
+My portfolio **(Mohamed Elmengah)** — AI / Machine Learning Engineer, AWS ML Trainee (DEPI), Microsoft Certified Fabric Analytics Engineer Associate, and creator of **Dawem** & **Quiz Solver**.
 
 ## Highlights
 
