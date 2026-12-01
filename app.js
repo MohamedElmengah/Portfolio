@@ -65,6 +65,7 @@
       guide_welcome:
         "Hi! I'm Mohamed's interactive portfolio guide. Ask about his RAG projects, AWS/Fabric certs, or availability!",
       guide_placeholder: 'Ask anything about Mohamed...',
+      guide_teaser: 'How can I assist you?',
     },
     ar: {
       skip: 'تخطي المقدمة ←',
@@ -121,6 +122,7 @@
       guide_welcome:
         'أهلاً بك! أنا المساعد التفاعلي لبورتفوليو محمد. اسألني عن مشروع Dawem أو الشهادات أو التفرغ للعمل!',
       guide_placeholder: 'اسأل أي سؤال عن محمد...',
+      guide_teaser: 'إزاي أقدر أساعدك؟',
     },
   };
 
@@ -376,17 +378,32 @@ async def generate_plan(req: PlanRequest):
   const guideFab = document.getElementById('ai-guide-fab');
   const guidePanel = document.getElementById('ai-guide-panel');
   const guideClose = document.getElementById('ai-guide-close');
+  const guideGreeting = document.getElementById('ai-greeting');
+  const guideGreetingOpen = document.getElementById('ai-greeting-open');
+  const guideGreetingClose = document.getElementById('ai-greeting-close');
   const guideMessages = document.getElementById('ai-guide-messages');
   const guideForm = document.getElementById('ai-guide-form');
   const guideInput = document.getElementById('ai-guide-input');
   const guideSend = document.getElementById('ai-guide-send');
   const chatHistory = [];
 
+  const openChatPanel = () => {
+    if (guidePanel) guidePanel.hidden = false;
+    if (guideGreeting) guideGreeting.hidden = true;
+    guideInput?.focus();
+  };
+
   guideFab?.addEventListener('click', () => {
-    if (guidePanel) {
-      guidePanel.hidden = !guidePanel.hidden;
-      if (!guidePanel.hidden) guideInput?.focus();
+    if (!guidePanel) return;
+    if (guidePanel.hidden) {
+      openChatPanel();
+    } else {
+      guidePanel.hidden = true;
     }
+  });
+  guideGreetingOpen?.addEventListener('click', openChatPanel);
+  guideGreetingClose?.addEventListener('click', () => {
+    if (guideGreeting) guideGreeting.hidden = true;
   });
   guideClose?.addEventListener('click', () => {
     if (guidePanel) guidePanel.hidden = true;
