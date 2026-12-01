@@ -1285,6 +1285,17 @@ a {
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.ai-guide-messages::-webkit-scrollbar {
+  width: 5px;
+}
+
+.ai-guide-messages::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
 }
 
 .guide-msg {
