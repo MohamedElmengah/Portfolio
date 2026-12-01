@@ -187,12 +187,13 @@ a {
   letter-spacing: 0.04em;
 }
 
-.brand-dot {
-  width: 10px;
-  height: 10px;
+.brand-logo {
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 12px var(--accent);
+  object-fit: cover;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 0 12px var(--accent-glow);
 }
 
 .brand-accent {
