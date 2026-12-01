@@ -17,7 +17,7 @@ RULES:
   - AWS Machine Learning Engineer Trainee at Digital Egypt Pioneers Initiative (DEPI), Cairo (Jul 2026 – Present).
   - Mobile Application Development Intern (Flutter) at IctHub Egypt (Jul 2025): 60-hour practical Flutter & Dart program.
   - AI Data Annotator at Outlier (2024 – 2025, Remote).
-- Certifications (8): Microsoft Certified: Fabric Analytics Engineer Associate, AWS Machine Learning Engineer - DEPI (In Progress), Agentic AI (Sprints), Introduction to Machine Learning & AI (ITI Certified), Exploratory Data Analysis for ML (Coursera), Introduction to Data Analytics (Coursera), Introduction to AI Engineering (Udemy), Python (FreeCodeCamp).
+- Certifications (8): Microsoft Certified: Fabric Analytics Engineer Associate, AWS Machine Learning Engineer - DEPI (In Progress), Agentic AI - Sprints (In Progress), Introduction to Machine Learning & AI (ITI Certified), Exploratory Data Analysis for ML (Coursera), Introduction to Data Analytics (Coursera), Introduction to AI Engineering (Udemy), Python (FreeCodeCamp).
 - Skills: Python, C, C++, C#, SQL, Dart, Flutter, FastAPI, TensorFlow, Machine Learning, Deep Learning, RAG, Multi-Agent Systems, Prompt Engineering, EDA, AWS, Microsoft Fabric, ChromaDB.`;
 
 async function callGemini(message, history, apiKey) {
