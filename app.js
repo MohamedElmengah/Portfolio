@@ -64,6 +64,7 @@
         'Based in Tanta, Egypt (flexible to relocate to Cairo or remote). Reach out for internships, entry-level AI/ML/Data Engineer roles, or collaborative AI builds.',
       guide_welcome:
         "Hi! I'm Mohamed's interactive portfolio guide. Ask about his RAG projects, AWS/Fabric certs, or availability!",
+      guide_placeholder: 'Ask anything about Mohamed...',
     },
     ar: {
       skip: 'تخطي المقدمة ←',
@@ -119,6 +120,7 @@
         'مقيم في طنطا (مرن للانتقال للقاهرة أو العمل عن بُعد). تواصل معي لفرص التدريب أو العمل كـ AI / ML / Data Engineer.',
       guide_welcome:
         'أهلاً بك! أنا المساعد التفاعلي لبورتفوليو محمد. اسألني عن مشروع Dawem أو الشهادات أو التفرغ للعمل!',
+      guide_placeholder: 'اسأل أي سؤال عن محمد...',
     },
   };
 
@@ -136,6 +138,10 @@
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
       if (dict[key]) el.innerHTML = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (dict[key]) el.setAttribute('placeholder', dict[key]);
     });
     renderLabStep(activeLabStep);
   }
@@ -359,46 +365,124 @@ async def generate_plan(req: PlanRequest):
   );
   document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-  // 9. Floating AI Guide Widget
+  // 9. Floating AI Guide Widget (Real LLM API + Smart Local Fallback)
+  const CHAT_API_URL = '/api/chat';
   const guideFab = document.getElementById('ai-guide-fab');
   const guidePanel = document.getElementById('ai-guide-panel');
   const guideClose = document.getElementById('ai-guide-close');
   const guideMessages = document.getElementById('ai-guide-messages');
+  const guideForm = document.getElementById('ai-guide-form');
+  const guideInput = document.getElementById('ai-guide-input');
+  const guideSend = document.getElementById('ai-guide-send');
+  const chatHistory = [];
 
   guideFab?.addEventListener('click', () => {
-    if (guidePanel) guidePanel.hidden = !guidePanel.hidden;
+    if (guidePanel) {
+      guidePanel.hidden = !guidePanel.hidden;
+      if (!guidePanel.hidden) guideInput?.focus();
+    }
   });
   guideClose?.addEventListener('click', () => {
     if (guidePanel) guidePanel.hidden = true;
   });
 
-  const guideAnswers = {
-    dawem: {
-      en: 'Dawem is Mohamed’s flagship RAG study platform built with Flutter & FastAPI, featuring multi-LLM failover (Gemini → Groq → OpenRouter) and live at dawem-app.vercel.app.',
-      ar: 'منصة Dawem هي أبرز مشاريع محمد، مبنية بـ Flutter و FastAPI وتعتمد على الـ RAG مع تبديل تلقائي بين Gemini و Groq و OpenRouter.',
-    },
-    certs: {
-      en: 'Mohamed holds 8 credentials including Microsoft Certified: Fabric Analytics Engineer Associate, ITI ML (90h), Agentic AI (Sprints), and is an active DEPI AWS ML Engineer Trainee.',
-      ar: 'يمتلك محمد 8 شهادات منها شهادة Microsoft Fabric Analytics Engineer Associate وشهادة ITI في تعلم الآلة (90 ساعة) ويتدرب حالياً في مسار AWS ML بـ DEPI.',
-    },
-    hire: {
-      en: 'Mohamed is based in Tanta, Egypt (flexible to relocate to Cairo or work remotely) and is open to AI Engineer, ML Engineer, and Data Engineer internships or entry-level roles.',
-      ar: 'محمد مقيم في طنطا ومرن للانتقال إلى القاهرة أو العمل عن بُعد، ومتاح لفرص AI Engineer و ML Engineer و Data Engineer.',
-    },
+  function localFallbackReply(text) {
+    const q = text.toLowerCase();
+    const ar = currentLang === 'ar' || /[\u0600-\u06FF]/.test(text);
+    if (q.includes('dawem') || q.includes('داوم') || q.includes('rag')) {
+      return ar
+        ? 'منصة Dawem هي أبرز مشاريع محمد، مبنية بـ Flutter و FastAPI وتعتمد على الـ RAG لتحويل ملفات الـ PDF والمحاضرات إلى خطط مذاكرة يومية واختبارات، مع تبديل تلقائي بين Gemini و Groq و OpenRouter. متاحة على dawem-app.vercel.app.'
+        : 'Dawem is Mohamed’s flagship RAG study platform built with Flutter & FastAPI, turning PDFs/notes into daily roadmaps and quizzes with Gemini → Groq → OpenRouter failover. Live at dawem-app.vercel.app.';
+    }
+    if (q.includes('quiz') || q.includes('extension') || q.includes('agent') || q.includes('اضافة') || q.includes('إضافة')) {
+      return ar
+        ? 'إضافة Quiz Solver هي Chrome Extension (Manifest V3) تعتمد على 3 وكلاء ذكاء اصطناعي (Gemini + نموذجي Groq) للتصويت والتوافق وحل أسئلة الـ MCQ بدقة عالية وعزل لكل تبويب.'
+        : 'Quiz Solver is a Manifest V3 Chrome Extension using a 3-Agent Hybrid Consensus Pipeline (Gemini + dual Groq LLMs) with per-tab state isolation.';
+    }
+    if (q.includes('cert') || q.includes('fabric') || q.includes('aws') || q.includes('depi') || q.includes('iti') || q.includes('شهاد') || q.includes('خبر')) {
+      return ar
+        ? 'محمد حاصل على 8 شهادات منها Microsoft Certified: Fabric Analytics Engineer Associate، وشهادة ITI في تعلم الآلة (90 ساعة)، وAgentic AI من Sprints، ويتدرب حالياً في مسار AWS ML Engineer بـ DEPI.'
+        : 'Mohamed holds 8 credentials including Microsoft Certified: Fabric Analytics Engineer Associate, ITI ML (90h), Agentic AI (Sprints), and is currently an AWS ML Engineer Trainee at DEPI.';
+    }
+    if (q.includes('skill') || q.includes('python') || q.includes('tech') || q.includes('مهار') || q.includes('لغ')) {
+      return ar
+        ? 'مهارات محمد تشمل Python و FastAPI و TensorFlow و RAG و Multi-Agent Systems و AWS و Microsoft Fabric و SQL و Flutter/Dart و C/C++/C#.'
+        : 'Mohamed’s stack includes Python, FastAPI, TensorFlow, RAG, Multi-Agent Systems, AWS, Microsoft Fabric, SQL, Flutter/Dart, and C/C++/C#.';
+    }
+    if (q.includes('hire') || q.includes('avail') || q.includes('contact') || q.includes('email') || q.includes('تواصل') || q.includes('تفرغ') || q.includes('شغل')) {
+      return ar
+        ? 'محمد مقيم في طنطا (مرن للانتقال للقاهرة أو العمل عن بُعد) ومتاح لفرص AI / ML / Data Engineer. للتواصل: mohammedelmengah@gmail.com أو LinkedIn: in/mohamedelmengah.'
+        : 'Mohamed is based in Tanta, Egypt (flexible to relocate to Cairo or remote) and open to AI/ML/Data Engineer roles. Reach him at mohammedelmengah@gmail.com or linkedin.com/in/mohamedelmengah.';
+    }
+    return ar
+      ? 'محمد المنجاح طالب علوم حاسب ومهندس AI & ML متخصص في الـ RAG والـ Multi-Agent و AWS و Microsoft Fabric. اسألني عن Dawem أو Quiz Solver أو الشهادات أو طرق التواصل!'
+      : 'Mohamed Elmengah is a CS student & AI/ML Engineer focused on RAG, Multi-Agent systems, AWS ML (DEPI), and Microsoft Fabric. Ask me about Dawem, Quiz Solver, certifications, or contact info!';
+  }
+
+  async function askAssistant(userText) {
+    if (!guideMessages || !userText.trim()) return;
+    const u = document.createElement('div');
+    u.className = 'guide-msg user';
+    u.textContent = userText;
+
+    const botMsg = document.createElement('div');
+    botMsg.className = 'guide-msg bot';
+    botMsg.textContent = currentLang === 'ar' ? 'جاري التفكير...' : 'Thinking...';
+
+    guideMessages.append(u, botMsg);
+    guideMessages.scrollTop = guideMessages.scrollHeight;
+
+    if (guideInput) guideInput.disabled = true;
+    if (guideSend) guideSend.disabled = true;
+
+    let replyText = '';
+    try {
+      const res = await fetch(CHAT_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: userText,
+          history: chatHistory.slice(-6),
+          lang: currentLang,
+        }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      replyText = data.reply || localFallbackReply(userText);
+    } catch {
+      replyText = localFallbackReply(userText);
+    } finally {
+      botMsg.textContent = replyText;
+      chatHistory.push({ role: 'user', content: userText }, { role: 'assistant', content: replyText });
+      if (guideInput) {
+        guideInput.disabled = false;
+        guideInput.focus();
+      }
+      if (guideSend) guideSend.disabled = false;
+      guideMessages.scrollTop = guideMessages.scrollHeight;
+    }
+  }
+
+  guideForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!guideInput) return;
+    const text = guideInput.value.trim();
+    if (!text) return;
+    guideInput.value = '';
+    askAssistant(text);
+  });
+
+  const chipPrompts = {
+    dawem: { en: 'Tell me about Dawem RAG', ar: 'احكيلي عن مشروع Dawem RAG' },
+    certs: { en: 'What are Mohamed’s certifications?', ar: 'إيه شهادات محمد وخبراته؟' },
+    hire: { en: 'Is Mohamed available for hire?', ar: 'هل محمد متاح للشغل؟' },
   };
 
   document.querySelectorAll('.chip-btn').forEach((chip) => {
     chip.addEventListener('click', () => {
       const q = chip.dataset.q;
-      if (!guideMessages || !guideAnswers[q]) return;
-      const u = document.createElement('div');
-      u.className = 'guide-msg user';
-      u.textContent = chip.textContent;
-      const b = document.createElement('div');
-      b.className = 'guide-msg bot';
-      b.textContent = guideAnswers[q][currentLang];
-      guideMessages.append(u, b);
-      guideMessages.scrollTop = guideMessages.scrollHeight;
+      const prompt = chipPrompts[q]?.[currentLang] || chip.textContent;
+      askAssistant(prompt);
     });
   });
 

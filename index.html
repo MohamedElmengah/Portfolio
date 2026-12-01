@@ -561,6 +561,22 @@ chunks = semantic_chunker.split(
         <button type="button" class="chip-btn" data-q="certs">Certifications</button>
         <button type="button" class="chip-btn" data-q="hire">Availability</button>
       </div>
+      <form class="ai-guide-form" id="ai-guide-form">
+        <input
+          type="text"
+          id="ai-guide-input"
+          class="ai-guide-input"
+          placeholder="Ask anything about Mohamed..."
+          data-i18n-placeholder="guide_placeholder"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="ai-guide-send" id="ai-guide-send" aria-label="Send message">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+          </svg>
+        </button>
+      </form>
     </div>
     <button class="ai-guide-fab" id="ai-guide-fab" type="button" aria-label="Open AI Portfolio Guide">
       <span class="fab-pulse"></span>
