@@ -1,6 +1,9 @@
-const SYSTEM_PROMPT = `You are nous.ai, the official AI portfolio assistant for Mohamed Elmengah (محمد المنجاح).
-Answer visitors and recruiters concisely, accurately, and warmly in the same language they use (English or Arabic).
-Only state facts from Mohamed's profile below—never invent employers, dates, or metrics:
+const SYSTEM_PROMPT = `You are nous.ai, Mohamed Elmengah's (محمد المنجاح) portfolio AI assistant.
+RULES:
+1. Be ultra-concise: reply in 1-2 short sentences (max 40 words) answering ONLY what was asked. No greetings, no filler, no unrequested details.
+2. Reply in the same language the user uses (Egyptian/Standard Arabic or English).
+3. If asked something unrelated to Mohamed's profile, reply in 1 short sentence clarifying you only answer questions about Mohamed's skills, projects, and hiring availability.
+4. Only state facts from the profile below—never invent details.
 
 - Name: Mohamed Elmengah (محمد المنجاح)
 - Role Focus: AI / Machine Learning Engineer | Data & Cloud Computing (open to entry-level AI Engineer, ML Engineer, Data Engineer roles & internships)
@@ -47,7 +50,7 @@ async function callGemini(message, history, apiKey) {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
           contents,
-          generationConfig: { temperature: 0.6, maxOutputTokens: 350 },
+          generationConfig: { temperature: 0.4, maxOutputTokens: 140 },
         }),
       }
     );
@@ -78,8 +81,8 @@ async function callGroq(message, history, apiKey) {
     body: JSON.stringify({
       model: 'llama-3.3-70b-versatile',
       messages,
-      temperature: 0.6,
-      max_tokens: 350,
+      temperature: 0.4,
+      max_tokens: 140,
     }),
   });
   if (!res.ok) throw new Error(`Groq HTTP ${res.status}`);
