@@ -127,12 +127,18 @@
   let currentLang = localStorage.getItem('elmengah_lang') || 'en';
   const langBtn = document.getElementById('lang-toggle');
 
+  const FLAG_EG = `<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="6.67" fill="#CE1126"/><rect y="6.67" width="30" height="6.67" fill="#FFFFFF"/><rect y="13.33" width="30" height="6.67" fill="#000000"/><circle cx="15" cy="10" r="1.7" fill="#C09300"/></svg>`;
+  const FLAG_US = `<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#B22234"/><path d="M0 3.08h30M0 6.15h30M0 9.23h30M0 12.31h30M0 15.38h30M0 18.46h30" stroke="#FFFFFF" stroke-width="1.54"/><rect width="13" height="10.77" fill="#3C3B6E"/><circle cx="3" cy="2.5" r="0.7" fill="#FFF"/><circle cx="6.5" cy="2.5" r="0.7" fill="#FFF"/><circle cx="10" cy="2.5" r="0.7" fill="#FFF"/><circle cx="4.75" cy="5.3" r="0.7" fill="#FFF"/><circle cx="8.25" cy="5.3" r="0.7" fill="#FFF"/><circle cx="3" cy="8.1" r="0.7" fill="#FFF"/><circle cx="6.5" cy="8.1" r="0.7" fill="#FFF"/><circle cx="10" cy="8.1" r="0.7" fill="#FFF"/></svg>`;
+
   function applyLanguage(lang) {
     currentLang = lang;
     localStorage.setItem('elmengah_lang', lang);
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    if (langBtn) langBtn.textContent = lang === 'ar' ? 'EN' : 'AR';
+    if (langBtn) {
+      langBtn.innerHTML = lang === 'ar' ? FLAG_US : FLAG_EG;
+      langBtn.title = lang === 'ar' ? 'Switch to English' : 'التبديل للعربية';
+    }
 
     const dict = i18n[lang];
     document.querySelectorAll('[data-i18n]').forEach((el) => {
