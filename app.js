@@ -78,7 +78,7 @@
       hero_title_1: 'أبني أنظمة ذكاء اصطناعي',
       hero_title_2: 'تفهم، تسترجع، وتعمل بكفاءة.',
       hero_subtitle:
-        'أنا <strong>محمد المنجاح</strong> — طالب علوم حاسب ومهندس AI & ML، متخصص في أنظمة الـ RAG، وخطوط الـ Multi-Agent، وتعلم الآلة على AWS وتحليل البيانات بـ Microsoft Fabric.',
+        'أنا <strong>محمد المنجاح</strong> — طالب علوم حاسب ومهندس AI & ML، متخصص في أنظمة الـ RAG، وتطبيقات الـ Multi-Agent، وتعلم الآلة على AWS وتحليل البيانات بـ Microsoft Fabric.',
       hero_cta_work: 'شاهد أعمالي',
       hero_cta_lab: 'جرّب مختبر الـ AI',
       metric_prod: 'أنظمة AI منشورة فعلياً',
@@ -124,7 +124,7 @@
     },
   };
 
-  let currentLang = localStorage.getItem('elmengah_lang') || 'en';
+  let currentLang = localStorage.getItem('nous_lang') || 'en';
   const langBtn = document.getElementById('lang-toggle');
 
   const FLAG_EG = `<svg viewBox="0 0 36 36" aria-hidden="true"><defs><clipPath id="eg-c"><circle cx="18" cy="18" r="18"/></clipPath></defs><g clip-path="url(#eg-c)"><rect width="36" height="12" fill="#CE1126"/><rect y="12" width="36" height="12" fill="#FFFFFF"/><rect y="24" width="36" height="12" fill="#000000"/><g fill="#C09300" transform="translate(18 18)"><path d="M-1.2-3.8c.4-.6 1.2-.8 1.8-.3.3.3.3.8.1 1.2l-.4.4 2.7.5c.6.1.9.7.7 1.3l-.9 2.9c-.1.4-.5.6-.9.5l-.9-.3v1.1l.8.5c.2.1.2.4 0 .6h-4c-.2-.2-.2-.5 0-.6l.8-.5v-1.1l-.9.3c-.4.1-.8-.1-.9-.5l-.9-2.9c-.2-.6.1-1.2.7-1.3l2.7-.5-.4-.4c-.2-.3-.2-.7.1-1z"/><rect x="-1.1" y="-1.3" width="2.2" height="3.2" rx="0.5" fill="#FFF" stroke="#C09300" stroke-width="0.45"/><line x1="0" y1="-1.3" x2="0" y2="1.9" stroke="#C09300" stroke-width="0.45"/></g></g></svg>`;
@@ -132,7 +132,7 @@
 
   function applyLanguage(lang) {
     currentLang = lang;
-    localStorage.setItem('elmengah_lang', lang);
+    localStorage.setItem('nous_lang', lang);
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     if (langBtn) {
@@ -158,14 +158,14 @@
 
   // 3. Dark / Light Theme Toggle
   const themeBtn = document.getElementById('theme-toggle');
-  const savedTheme = localStorage.getItem('elmengah_theme') || 'dark';
+  const savedTheme = localStorage.getItem('nous_theme') || 'dark';
   document.documentElement.setAttribute('data-theme', savedTheme);
 
   themeBtn?.addEventListener('click', () => {
     const current = document.documentElement.getAttribute('data-theme');
     const next = current === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('elmengah_theme', next);
+    localStorage.setItem('nous_theme', next);
   });
 
   // 4. Mobile Menu
@@ -180,7 +180,7 @@
   const labData = [
     {
       badge: 'STAGE 01 // INGESTION',
-      title: { en: 'Document Parsing & Semantic Chunking', ar: 'استيعاب الملفات وتقسيم النصوص ذكياً' },
+      title: { en: 'Document Parsing & Semantic Chunking', ar: 'تحليل الملفات وتقسيم النصوص ذكياً' },
       text: {
         en: 'Raw PDFs, lecture notes, and unstructured text are parsed, cleaned, and split into overlapping semantic chunks with page metadata preserved for strict source citations.',
         ar: 'يتم تحليل ملفات الـ PDF والمحاضرات وتنظيفها وتقسيمها إلى مقاطع متداخلة مع حفظ أرقام الصفحات لضمان دقة المصادر.',
