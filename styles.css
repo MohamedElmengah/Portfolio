@@ -263,20 +263,6 @@ a {
   padding: 0;
 }
 
-.flag-pill {
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  overflow: hidden;
-  border-radius: 50%;
-}
-
-.flag-pill svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
 .icon-pill svg {
   width: 17px;
   height: 17px;
