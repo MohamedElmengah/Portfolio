@@ -66,6 +66,10 @@
         "Hi! I'm Mohamed's interactive portfolio guide. Ask about his RAG projects, AWS/Fabric certs, or availability!",
       guide_placeholder: 'Ask anything about Mohamed...',
       guide_teaser: 'How can I assist you?',
+      chip_dawem: 'About Dawem RAG',
+      chip_certs: 'Certifications',
+      chip_hire: 'Availability',
+      chip_connect: 'Connect',
     },
     ar: {
       skip: 'تخطي المقدمة ←',
@@ -123,6 +127,10 @@
         'أهلاً بك! أنا المساعد التفاعلي لبورتفوليو محمد. اسألني عن مشروع Dawem أو الشهادات أو التفرغ للعمل!',
       guide_placeholder: 'اسأل أي سؤال عن محمد...',
       guide_teaser: 'إزاي أقدر أساعدك؟',
+      chip_dawem: 'عن مشروع Dawem',
+      chip_certs: 'الشهادات',
+      chip_hire: 'التفرغ للعمل',
+      chip_connect: 'تواصل معايا',
     },
   };
 
@@ -406,9 +414,15 @@ async def generate_plan(req: PlanRequest):
     if (guidePanel) guidePanel.hidden = true;
   });
 
+  function detectMessageLang(text) {
+    if (/[\u0600-\u06FF]/.test(text)) return 'ar';
+    if (/[a-zA-Z]/.test(text)) return 'en';
+    return currentLang;
+  }
+
   function getInstantReply(text) {
     const q = text.toLowerCase();
-    const ar = currentLang === 'ar' || /[\u0600-\u06FF]/.test(text);
+    const ar = detectMessageLang(text) === 'ar';
 
     // 1. Contact / Order / Hire / LinkedIn / Email (zero API call)
     if (
@@ -462,7 +476,7 @@ async def generate_plan(req: PlanRequest):
   function localFallbackReply(text) {
     return (
       getInstantReply(text) ||
-      (currentLang === 'ar' || /[\u0600-\u06FF]/.test(text)
+      (detectMessageLang(text) === 'ar'
         ? 'محمد المنجاح مهندس AI & ML متخصص في أنظمة RAG و AWS و Microsoft Fabric. تقدر تسألني عن مشاريعه أو شهاداته أو طرق التواصل.'
         : 'Mohamed Elmengah is an AI/ML Engineer focused on RAG, AWS, and Microsoft Fabric. Ask about his projects, certifications, or contact info.')
     );
@@ -536,6 +550,7 @@ async def generate_plan(req: PlanRequest):
     dawem: { en: 'Tell me about Dawem RAG', ar: 'احكيلي عن مشروع Dawem RAG' },
     certs: { en: 'What are Mohamed’s certifications?', ar: 'إيه شهادات محمد وخبراته؟' },
     hire: { en: 'Is Mohamed available for hire?', ar: 'هل محمد متاح للشغل؟' },
+    connect: { en: 'How can I connect with Mohamed?', ar: 'إزاي أتواصل مع محمد؟' },
   };
 
   document.querySelectorAll('.chip-btn').forEach((chip) => {
